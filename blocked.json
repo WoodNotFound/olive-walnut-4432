@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "community.woo0ood.word-finder",
+    "versions": ["1.0.0", "1.0.1"],
+    "reason": {
+      "en": "A trial of blocking a plugin. It comes back.",
+      "zh_CN": "这是停用插件的试验，之后会恢复。"
+    }
+  },
+  {
+    "id": "community.woo0ood.plain-models",
+    "versions": ["1.0.1"],
+    "reason": {
+      "en": "A trial of blocking one version. It comes back.",
+      "zh_CN": "这是停用一个版本的试验，之后会恢复。"
+    }
+  }
+]
