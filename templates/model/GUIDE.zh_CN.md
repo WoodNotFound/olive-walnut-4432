@@ -10,14 +10,16 @@
 
 1. **文件夹。** 把这个文件夹复制到 `plugins/<作者>/<名字>/`。`<作者>` 是你的 GitHub 用户名，用小写；`<名字>` 只能有 `a-z`、`0-9` 和 `-`。
 2. **id。** 在 `athena-plugin.json` 里改成 `community.<作者>.<名字>`，和两层文件夹的名字一致。想好再定，以后不能改：用户保存的内容都记在它名下。
-3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。
+3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。分类只能是 `vendor`（厂商）、`cloud`（聚合平台）、`local`（自己的服务器）或 `decision`（决策）。
 4. **插件做的事：**
    - 地址，有三处：`src/provider.ts` 里的 `address`；清单里的 `settings.apiKey.sendTo`，只写到域名，要和它一致；`src/provider.test.ts` 里检查的地址。
    - 提供方的 id `example`：在 `contributes.providers`、`src/provider.ts` 和测试里都有。它的 `name` 也要改。
    - `src/provider.ts`：服务商接受什么（`rules`），它在 models.dev 里的名字（`modelsDev`），以及用来检查 Key 的请求。
    - 服务商有自己的 AI SDK 包时，用它代替 `@ai-sdk/openai-compatible`。
    - 代码里不要写模型的名字，要向服务商查询。非写不可的放在 `src/data/`。
-5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是随手画的，不代表任何东西。
+5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是占位，请换成你自己的。
+
+图标用 `icon.svg` 或 `icon.png`，只放一个，要小于 64 KB，显示在白底上。SVG 的 `width` 和 `height` 要写成纯数字，不能有脚本和 `style` 属性，也不能引用外面的内容。路径里的数字之间都要有空格或逗号，否则 macOS 画不出来。哪里不对，`pnpm athena-plugin check` 会说。
 
 每个字段的意思，见官方插件仓库里的 `docs/model-providers.zh_CN.md`。本仓库的 README 里有官方仓库的链接。
 

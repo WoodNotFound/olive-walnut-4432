@@ -15,7 +15,9 @@ IM 机器人插件让用户在聊天应用里和 Athena 聊天。这个模板是
    - `contributes.imChannels`：`hosts` 写上机器人会连接的所有域名，再改用户要填的 `fields`、配对提示，以及 `problems` 里每种问题的说明。渠道不写 `id`，它用的就是插件的 id。
    - `src/index.ts`：`client` 里的地址，`Update` 的格式，以及这个应用怎么收消息、按钮和文件。
    - `src/index.test.ts`：`platform` 像这个应用一样回答。
-5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是随手画的，不代表任何东西。
+5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是占位，请换成你自己的。
+
+图标用 `icon.svg` 或 `icon.png`，只放一个，要小于 64 KB，显示在白底上。SVG 的 `width` 和 `height` 要写成纯数字，不能有脚本和 `style` 属性，也不能引用外面的内容。路径里的数字之间都要有空格或逗号，否则 macOS 画不出来。哪里不对，`pnpm athena-plugin check` 会说。
 
 每个字段的意思，见官方插件仓库里的 `docs/im-bot-plugins.zh_CN.md`。本仓库的 README 里有官方仓库的链接。
 

@@ -23,7 +23,12 @@ This guide is for you, the author. Delete `GUIDE.md` and `GUIDE.zh_CN.md` from y
      messages, buttons and files.
    - `src/index.test.ts`: `platform` answers as the app does.
 5. **The words and the picture:** `README.md`, `README.zh_CN.md` (or delete it) and
-   `icon.svg`, which is a plain drawing that stands for nothing.
+   `icon.svg`. The icon here is only a placeholder: put your own in its place.
+
+The icon is `icon.svg` or `icon.png`, only one of them, smaller than 64 KB, and is shown on white.
+An SVG has its `width` and `height` as plain numbers, no script, no `style` attribute, and nothing
+from outside of it. Between all numbers of a path is a space or a comma, or macOS cannot draw it.
+`pnpm athena-plugin check` says what is wrong with one.
 
 `docs/im-bot-plugins.md` in the repository of the official plugins says what each field means. The
 README of this repository links to it.
@@ -57,7 +62,7 @@ pnpm install --ignore-workspace
 pnpm exec tsc --noEmit --strict --skipLibCheck --target esnext --module preserve src/*.ts
 ```
 
-The options are in the command because a plugin's folder may have no `tsconfig.json`. The
+The options are in the command because a plugin's folder may not have a `tsconfig.json`. The
 `node_modules` this makes stays on your computer.
 
 ## Add a dependency
