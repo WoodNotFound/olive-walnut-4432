@@ -17,3 +17,5 @@ Lets Athena find, add and complete tasks in your Todoist account. It is not crea
 Todoist does not charge for its API. What you search for and the tasks you add are sent directly to Todoist and can come from your conversation with Athena. See its [privacy policy](https://www.todoist.com/privacy).
 
 The plugin is given your token, and the token can do everything in your account that you can. To withdraw it, choose **Issue a new API token** where you copied it. That also signs you out of Todoist on all your devices.
+
+Completed tasks are not searched.
