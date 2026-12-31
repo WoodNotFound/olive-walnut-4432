@@ -16,7 +16,8 @@ This guide is for you, the author. Delete `GUIDE.md` and `GUIDE.zh_CN.md` from y
 2. **The id,** in `athena-plugin.json`: `community.<author>.<name>`, with the names of the two
    folders. Choose well, it can never change: what people save is kept under it.
 3. **What it is called:** `meta.name`, `meta.summary` and `meta.category`. The
-   category is `vendor`, `cloud` (many vendors), `local` (the person's own server) or `decision`.
+   category is `vendor`, `cloud` (many vendors), `local` (the person's own server) or
+   `decision` (models that decide something for Athena, such as approval checks).
 4. **What the plugin does:**
    - The address, in three places: `address` in `src/provider.ts`, its origin as
      `settings.apiKey.sendTo` in the manifest, and what `src/provider.test.ts` expects.

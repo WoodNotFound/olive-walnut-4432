@@ -60,8 +60,9 @@ In a pull request from a branch of this repository, add it to `blocked.json`, th
 ]
 ```
 
-Athena shows the reason, stops the version, and goes back to an older one that is not blocked, if
-the list has one. A blocked version is never signed again: a repaired one needs a higher number.
+Once Athena shows these plugins, it shows the reason, stops the version, and goes back to an older
+one that is not blocked, if the list has one. A blocked version is never signed again: a repaired
+one needs a higher number.
 
 **When a plugin is harmful, block it in both repositories.** The official one can block our plugins
 too, and that still works when something is wrong with this repository or its keys. There the same

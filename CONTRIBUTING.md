@@ -178,9 +178,13 @@ not work as before, or when the plugin may do more than they agreed to. These ar
   to one more host.
 - People have to connect their account of a data source again.
 
-A repair, another text, a new setting that is not required or a new tool that only reads needs none.
-The check names each change that does: `…: this needs a new major version`. No version can make
-another kind of plugin out of it, such as a bot out of a tool.
+A repair, another text or a new setting that is not required needs none, and neither does a new tool
+that only reads and has no `investigation`. No version can make another kind of plugin out of it,
+such as a bot out of a tool.
+
+The check names the changes that it can see in `athena-plugin.json`: `…: this needs a new major
+version`. Two things it does not see, so look at them yourself: whether what people saved can still
+be read, and whether an input of a tool or an action has another type now.
 
 ### When nobody looks after a plugin
 
@@ -189,6 +193,7 @@ its owners did not answer us three times in 30 days. Then
 
 - we repair it ourselves in a pull request, or add somebody who wants to look after it to
   `owners.json`. The id stays the same, and people keep their settings;
-- or, when nobody does, we delete the source and block its versions, and Athena shows people why.
+- or, when nobody does, we delete the source and block its versions. Once Athena shows these
+  plugins, it tells people why.
 
 It never becomes an official plugin. That would be another id, and settings and keys do not move.

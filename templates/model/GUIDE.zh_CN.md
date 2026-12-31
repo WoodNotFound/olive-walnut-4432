@@ -10,7 +10,7 @@
 
 1. **文件夹。** 把这个文件夹复制到 `plugins/<作者>/<名字>/`。`<作者>` 是你的 GitHub 用户名，用小写；`<名字>` 只能有 `a-z`、`0-9` 和 `-`。
 2. **id。** 在 `athena-plugin.json` 里改成 `community.<作者>.<名字>`，和两层文件夹的名字一致。想好再定，以后不能改：用户保存的内容都记在它名下。
-3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。分类只能是 `vendor`（厂商）、`cloud`（聚合平台）、`local`（自己的服务器）或 `decision`（决策）。
+3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。分类只能是 `vendor`（厂商）、`cloud`（聚合平台）、`local`（自己的服务器）或 `decision`（替 Athena 做判断的模型，例如审批检查）。
 4. **插件做的事：**
    - 地址，有三处：`src/provider.ts` 里的 `address`；清单里的 `settings.apiKey.sendTo`，只写到域名，要和它一致；`src/provider.test.ts` 里检查的地址。
    - 提供方的 id `example`：在 `contributes.providers`、`src/provider.ts` 和测试里都有。它的 `name` 也要改。
