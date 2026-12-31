@@ -10,26 +10,28 @@
 
 1. **文件夹。** 把这个文件夹复制到 `plugins/<作者>/<名字>/`。`<作者>` 是你的 GitHub 用户名，用小写；`<名字>` 只能有 `a-z`、`0-9` 和 `-`。
 2. **id。** 在 `athena-plugin.json` 里改成 `community.<作者>.<名字>`，和两层文件夹的名字一致。想好再定，以后不能改：用户保存的内容都记在它名下。
-3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。
+3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。分类只能是 `search`（搜索与资料）、`content`（内容处理）、`life`（生活）、`development`（开发）或 `other`（其他）。
 4. **插件做的事：**
    - `settings.apiKey`：Key 只会发到 `sendTo` 写的地址。服务不需要 Key 时，见下文。
-   - `contributes`：`toolSummary` 和 `tools`。
+   - `contributes`：`toolSummary` 用一行英文写明这些工具用来做什么。模型一开始只看得到这一行，需要时才加载工具。然后是 `tools`：每个工具的 `description` 也是给模型看的，用英文写，说明它返回什么；用户看到的是 `title`。
    - `src/index.ts`：每个工具注册一次（`api.tools.register`），名字和清单里的一样。
    - `src/index.test.ts`：服务会怎么回答。
-5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是随手画的，不代表任何东西。
+5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是占位，请换成你自己的。
+
+图标用 `icon.svg` 或 `icon.png`，只放一个，要小于 64 KB，显示在白底上。SVG 的 `width` 和 `height` 要写成纯数字，不能有脚本和 `style` 属性，也不能引用外面的内容。路径里的数字之间都要有空格或逗号，否则 macOS 画不出来。哪里不对，`pnpm athena-plugin check` 会说。
 
 每个字段的意思，见官方插件仓库里的 `docs/tool-plugins.zh_CN.md`。本仓库的 README 里有官方仓库的链接。
 
 ### 不需要 Key 时
 
 - `athena-plugin.json`：删掉 `settings`。
-- `src/index.ts`：`api.fetch` 的第一个参数原来是带 `account`、`field` 和 `path` 的对象，换成完整的地址；再删掉 `secret`、另一处 `account` 和 401 的报错：
+- `src/index.ts`：`api.fetch` 的第一个参数原来是带 `account`、`field` 和 `path` 的对象，换成完整的地址；再删掉 `secret` 和 401 的报错。这时 `account` 已经用不到，把 `async (input, { account, signal })` 改成 `async (input, { signal })`：
 
   ```ts
   const response = await api.fetch(`https://api.example.com/v1/words/${word}`, { signal });
   ```
 
-- `src/index.test.ts`：删掉 `KEY`、`secrets`，以及两处和 Key 有关的检查：`authorization` 请求头和 401 的回答。
+- `src/index.test.ts`：删掉 `KEY`、`secrets`，以及两处和 Key 有关的检查：`authorization` 请求头和 401 的回答。测试里的 `account` 要留着：Athena 会把它交给每个工具。
 - 两份 README：删掉和 Key 有关的内容，步骤里也有。
 
 ## 跑测试

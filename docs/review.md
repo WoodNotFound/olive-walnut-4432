@@ -148,11 +148,11 @@ are, so look at each. Look at the icon too: each template has one that stands fo
 
 ## The risk, and the labels
 
-| Risk   | What the plugin does                                                                                     | Who approves                 |
-| ------ | -------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Low    | It only asks fixed, public addresses                                                                     | One of us                    |
-| Medium | It handles files or addresses that the person gives it, or writes to a service                           | One of us                    |
-| High   | It brings a program, runs commands, reads or writes files of the person by itself, or controls a browser | Two of us, so not yet at all |
+| Risk   | What the plugin does                                                                                    | Who approves                 |
+| ------ | ------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Low    | It only asks fixed, public addresses                                                                    | One of us                    |
+| Medium | It handles files or addresses that the person gives it, or writes to a service                          | One of us                    |
+| High   | It brings a program, runs commands, reads or writes the person's files by itself, or controls a browser | Two of us, so not yet at all |
 
 The author says the risk, and you decide. Only we can set these labels:
 

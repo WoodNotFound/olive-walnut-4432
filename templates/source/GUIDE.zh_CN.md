@@ -10,14 +10,17 @@
 
 1. **文件夹。** 把这个文件夹复制到 `plugins/<作者>/<名字>/`。`<作者>` 是你的 GitHub 用户名，用小写；`<名字>` 只能有 `a-z`、`0-9` 和 `-`。
 2. **id。** 在 `athena-plugin.json` 里改成 `community.<作者>.<名字>`，和两层文件夹的名字一致。想好再定，以后不能改：用户保存的内容都记在它名下。
-3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。
+3. **名称。** 改 `meta.name`、`meta.summary` 和 `meta.category`。分类只能是 `mail`（邮件）、`files`（文件）、`communication`（沟通）、`development`（开发）或 `other`（其他）。
 4. **插件做的事：**
    - 所有和 Todoist 有关的内容，它在这里只是例子。
    - `contributes.sources`：`id`（`src/index.ts` 和测试里也用到）、`name`、用户要填的内容（`auth`）和 `actions`。
+   - `toolSummary`：用一行英文写明这些操作用来做什么。模型一开始只看得到这一行，需要时才加载操作。每个操作的 `description` 也是给模型看的，用英文写；用户看到的是 `title`。
    - 每个操作的 `reachesOthers` 和 `investigation`。Athena 会因为它们少问用户，或者自己主动使用这个操作，所以必须符合你的服务的实际情况。
    - `src/index.ts`：`API` 里的地址，怎么得知是谁的账号、为什么被拒绝，以及每个操作的函数。
    - `src/index.test.ts`：服务会怎么回答。
-5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是随手画的，不代表任何东西。
+5. **介绍和图标。** 改 `README.md`、`README.zh_CN.md`（不需要就删掉）和 `icon.svg`。现在的图标只是占位，请换成你自己的。
+
+图标用 `icon.svg` 或 `icon.png`，只放一个，要小于 64 KB，显示在白底上。SVG 的 `width` 和 `height` 要写成纯数字，不能有脚本和 `style` 属性，也不能引用外面的内容。路径里的数字之间都要有空格或逗号，否则 macOS 画不出来。哪里不对，`pnpm athena-plugin check` 会说。
 
 每个字段的意思，见官方插件仓库里的 `docs/source-plugins.zh_CN.md`。本仓库的 README 里有官方仓库的链接。
 

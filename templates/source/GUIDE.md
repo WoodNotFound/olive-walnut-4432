@@ -15,18 +15,27 @@ This guide is for you, the author. Delete `GUIDE.md` and `GUIDE.zh_CN.md` from y
    name in lower case; `<name>` has only `a-z`, `0-9` and `-`.
 2. **The id,** in `athena-plugin.json`: `community.<author>.<name>`, with the names of the two
    folders. Choose well, it can never change: what people save is kept under it.
-3. **What it is called:** `meta.name`, `meta.summary` and `meta.category`.
+3. **What it is called:** `meta.name`, `meta.summary` and `meta.category`. The
+   category is `mail`, `files`, `communication`, `development` or `other`.
 4. **What the plugin does:**
    - Everything about Todoist, which is only the example here.
    - `contributes.sources`: the `id`, which `src/index.ts` and the test use too, the `name`, what
      people fill in (`auth`), and the `actions`.
+   - `toolSummary` is one line in English that says what the actions are for. At first the model
+     sees only this, and it loads the actions when it needs them. The `description` of each action
+     is for the model too, in English. People see its `title`.
    - `reachesOthers` and `investigation` of each action. Athena asks people less, or uses an action
      by itself, because of them: they have to be true for your service.
    - `src/index.ts`: the address in `API`, how it says who is there and why it refuses, and one
      function for each action.
    - `src/index.test.ts`: what the service answers.
 5. **The words and the picture:** `README.md`, `README.zh_CN.md` (or delete it) and
-   `icon.svg`, which is a plain drawing that stands for nothing.
+   `icon.svg`. The icon here is only a placeholder: put your own in its place.
+
+The icon is `icon.svg` or `icon.png`, only one of them, smaller than 64 KB, and is shown on white.
+An SVG has its `width` and `height` as plain numbers, no script, no `style` attribute, and nothing
+from outside of it. Between all numbers of a path is a space or a comma, or macOS cannot draw it.
+`pnpm athena-plugin check` says what is wrong with one.
 
 `docs/source-plugins.md` in the repository of the official plugins says what each field means. The
 README of this repository links to it.
@@ -60,7 +69,7 @@ pnpm install --ignore-workspace
 pnpm exec tsc --noEmit --strict --skipLibCheck --target esnext --module preserve src/*.ts
 ```
 
-The options are in the command because a plugin's folder may have no `tsconfig.json`. The
+The options are in the command because a plugin's folder may not have a `tsconfig.json`. The
 `node_modules` this makes stays on your computer.
 
 ## Add a dependency

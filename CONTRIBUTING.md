@@ -2,7 +2,8 @@
 
 English | [简体中文](CONTRIBUTING.zh_CN.md)
 
-**This is not open yet**, as the [README](README.md) says. This is how it will work.
+**Open for submissions.** A person reviews each plugin, and that can take some days. Athena does not
+show the plugins of the community yet.
 
 A plugin gives Athena tools, a bot in a chat app, the models of a vendor, or a data source with
 an account. All four are welcome. Before you begin:
@@ -11,8 +12,8 @@ an account. All four are welcome. Before you begin:
 - For a vendor that speaks OpenAI's interface and only has another address, people can use the
   official plugin **OpenAI-compatible**. A plugin of its own should do more than that.
 - **We cannot take a plugin with a high risk yet**: one that brings a program, runs commands,
-  reads or writes the person's files, or controls a browser. Two of us have to review such a
-  one, and there is only one of us so far.
+  reads or writes the person's files by itself, or controls a browser. Two of us have to review
+  such a one, and there is only one of us so far.
 
 For a security problem of a plugin that is published see [SECURITY.md](SECURITY.md).
 
@@ -27,6 +28,8 @@ git remote add upstream <address of this repository>
 git fetch upstream
 git switch --no-track -c <branch> upstream/main
 ```
+
+The address is behind the green button **Code** on the page of this repository, not of your fork.
 
 Then copy a template:
 
@@ -61,7 +64,16 @@ ask you to show that you may speak for the organization.
 
 ## Open the pull request
 
-Commit first, since the check reads the commit:
+Check the types yourself, in the plugin's folder. None of our checks looks at them:
+
+```bash
+cd plugins/<author>/<name>
+pnpm install --ignore-workspace
+pnpm exec tsc --noEmit --strict --skipLibCheck --target esnext --module preserve src/*.ts
+cd ../../..
+```
+
+Then commit, since `check` reads the commit, and run the rest:
 
 ```bash
 git add plugins/<author>
@@ -85,9 +97,17 @@ commit message: GitHub then starts none of them, and we cannot merge it.
 
 - **`rules`** reads your files and runs none of them: who may change what, that only one plugin
   changes, its id and version, dependencies and lockfile, icon and texts, that nothing looks like
-  a key, and that name and icon are not those of an official plugin. A change that people have to
-  be asked about needs a new major version.
+  a key, and that name and icon are not those of an official plugin. Some changes need
+  [a new major version](#when-it-needs-a-new-major-version).
 - **`run`** installs, packs, starts and tests the plugin, without any key.
+
+On your computer, `check` and `test` do all that `run` does with your plugin, and `check` looks at
+most of what `rules` does. Only the pull request shows
+
+- whether you may change these files, and whether it is one plugin alone;
+- whether `owners.json` is right;
+- whether you have the newest `main`, and a higher version than the one there;
+- whether name and icon are too much like those of an official plugin.
 
 Easy to miss:
 
@@ -128,8 +148,8 @@ One person reviews all this for now, so we cannot promise a time. When nothing h
 pull request for 25 days, it gets a reminder, and it is closed 7 days later. Any commit or comment
 starts the 25 days again. If you are waiting for us, say so there.
 
-After the merge, one of us approves the release as well. Then people find the plugin in Athena,
-which looks at the list when it starts and once a day.
+After the merge, one of us approves the release as well, and the plugin is published. Athena does not
+show it yet.
 
 ## Later
 
@@ -142,6 +162,30 @@ which looks at the list when it starts and once a day.
 - **Deleting or renaming**: ask us in an issue. An id never changes, since the settings people
   saved are kept under it.
 
+### When it needs a new major version
+
+That is `2.0.0` after `1.4.2`. A new version needs it when something that people saved or use does
+not work as before, or when the plugin may do more than they agreed to. These are the usual cases:
+
+- A tool, an action, a setting, one of its options or a provider is gone, or a setting has another
+  type.
+- A setting that is required is new, or an old one now is, or a tool or an action needs one more
+  input.
+- A tool or an action that changes something (`"effect": "write"`) is new, or an old one now does.
+- Athena may now use one by itself (`investigation`), or asks less before it
+  (`"reachesOthers": false`).
+- A key goes to another address (`sendTo`), the plugin is now given a key itself, or a bot connects
+  to one more host.
+- People have to connect their account of a data source again.
+
+A repair, another text or a new setting that is not required needs none, and neither does a new tool
+that only reads and has no `investigation`. No version can make another kind of plugin out of it,
+such as a bot out of a tool.
+
+The check names the changes that it can see in `athena-plugin.json`: `…: this needs a new major
+version`. Two things it does not see, so look at them yourself: whether what people saved can still
+be read, and whether an input of a tool or an action has another type now.
+
 ### When nobody looks after a plugin
 
 A plugin counts as abandoned when it no longer works or has a problem that must be repaired, and
@@ -149,6 +193,7 @@ its owners did not answer us three times in 30 days. Then
 
 - we repair it ourselves in a pull request, or add somebody who wants to look after it to
   `owners.json`. The id stays the same, and people keep their settings;
-- or, when nobody does, we delete the source and block its versions, and Athena shows people why.
+- or, when nobody does, we delete the source and block its versions. Once Athena shows these
+  plugins, it tells people why.
 
 It never becomes an official plugin. That would be another id, and settings and keys do not move.
