@@ -2,10 +2,12 @@
 
 English | [简体中文](README.zh_CN.md)
 
-This will be the home of plugins for Athena that are made by the community.
+This is the home of plugins for Athena that are made by the community.
 
-**Not open yet.** Please do not send pull requests for now. We will say here when it opens.
-How it will work is written down already: [Contributing](CONTRIBUTING.md).
+**Open for submissions.** Send your plugin as a pull request: [Contributing](CONTRIBUTING.md) says
+how. A person reviews each one, and that can take some days.
+
+Athena does not show these plugins yet.
 
 ## Before you install one
 

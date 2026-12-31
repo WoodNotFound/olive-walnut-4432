@@ -2,7 +2,8 @@
 
 English | [简体中文](CONTRIBUTING.zh_CN.md)
 
-**This is not open yet**, as the [README](README.md) says. This is how it will work.
+**Open for submissions.** A person reviews each plugin, and that can take some days. Athena does not
+show the plugins of the community yet.
 
 A plugin gives Athena tools, a bot in a chat app, the models of a vendor, or a data source with
 an account. All four are welcome. Before you begin:
@@ -147,8 +148,8 @@ One person reviews all this for now, so we cannot promise a time. When nothing h
 pull request for 25 days, it gets a reminder, and it is closed 7 days later. Any commit or comment
 starts the 25 days again. If you are waiting for us, say so there.
 
-After the merge, one of us approves the release as well. Then people find the plugin in Athena,
-which looks at the list when it starts and once a day.
+After the merge, one of us approves the release as well, and the plugin is published. Athena does not
+show it yet.
 
 ## Later
 
